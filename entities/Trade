@@ -1,0 +1,115 @@
+{
+  "name": "Trade",
+  "type": "object",
+  "properties": {
+    "symbol": {
+      "type": "string",
+      "enum": [
+        "NAS100",
+        "SPX500",
+        "XAUUSD",
+        "EURUSD",
+        "GBPUSD",
+        "USDJPY",
+        "AUDUSD",
+        "BTCUSD",
+        "ETHUSD"
+      ],
+      "description": "Trading instrument"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "long",
+        "short"
+      ],
+      "description": "Trade direction"
+    },
+    "timeframe": {
+      "type": "string",
+      "enum": [
+        "1m",
+        "5m",
+        "15m",
+        "1H",
+        "4H",
+        "Daily"
+      ],
+      "description": "Chart timeframe"
+    },
+    "entry_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Entry date and time"
+    },
+    "exit_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Exit date and time"
+    },
+    "entry_price": {
+      "type": "number",
+      "description": "Entry price"
+    },
+    "exit_price": {
+      "type": "number",
+      "description": "Exit price"
+    },
+    "take_profit": {
+      "type": "number",
+      "description": "Take profit level"
+    },
+    "stop_loss": {
+      "type": "number",
+      "description": "Stop loss level"
+    },
+    "result_pips": {
+      "type": "number",
+      "description": "Result in pips"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "win",
+        "loss",
+        "breakeven"
+      ],
+      "description": "Trade outcome"
+    },
+    "risk_reward": {
+      "type": "number",
+      "description": "Risk to reward ratio"
+    },
+    "setup": {
+      "type": "string",
+      "description": "Strategy or setup used"
+    },
+    "confirmations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Entry confluences"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Trade notes and comments"
+    },
+    "emotion_rating": {
+      "type": "number",
+      "description": "Emotional state rating 1-5"
+    },
+    "screenshot_url": {
+      "type": "string",
+      "description": "Screenshot of the chart"
+    }
+  },
+  "required": [
+    "symbol",
+    "direction",
+    "entry_price",
+    "exit_price",
+    "entry_date",
+    "outcome"
+  ]
+}
