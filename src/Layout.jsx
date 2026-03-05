@@ -1,10 +1,12 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { BarChart3, BookOpen, PieChart, CalendarDays } from "lucide-react";
+import { BarChart3, BookOpen, PieChart, CalendarDays, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useAuth } from '@/lib/auth';
 
 export default function Layout({ children, currentPageName }) {
+  const { logout } = useAuth();
   const navItems = [
     { name: "Home", icon: BarChart3, label: "Dashboard" },
     { name: "Diario", icon: BookOpen, label: "Diario" },
@@ -76,6 +78,15 @@ export default function Layout({ children, currentPageName }) {
                 </Link>
               ))}
             </div>
+
+            <button
+              onClick={logout}
+              title="Esci"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm text-gray-500 hover:text-[#ff4757] hover:bg-[#ff4757]/10 transition-all duration-200"
+            >
+              <LogOut className="w-4 h-4" />
+              <span className="hidden sm:inline text-xs">Esci</span>
+            </button>
           </div>
         </div>
       </nav>
